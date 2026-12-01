@@ -1,0 +1,87 @@
+extends Node2D
+
+const START_CROP: Vector2i = Vector2i(2, 6)
+const FIRST_CROP: Vector2i = Vector2i(3, 6)
+const SECOND_CROP: Vector2i = Vector2i(4, 6)
+const THIRD_CROP: Vector2i = Vector2i(5, 6)
+const FOURTH_CROP: Vector2i = Vector2i(6, 6)
+const LAST_CROP: Vector2i = Vector2i(7, 6)
+
+const STAGES: Array = [
+	START_CROP,
+	FIRST_CROP,
+	SECOND_CROP,
+	THIRD_CROP,
+	FOURTH_CROP,
+	LAST_CROP
+]
+
+@onready var tilemap: TileMapLayer = $TileMap/Main
+@onready var tilemap2: TileMapLayer = $TileMap/Crops
+@onready var label: Label = $Label
+
+var current_crop: Area2D = null
+var in_goto: bool = false
+var plant_places: Dictionary
+
+func _ready() -> void:
+	for plant in $Crops.get_children():
+		plant_places[plant.name] = {}
+
+		for crop in plant.get_children():
+			if crop is Area2D:
+				var shape: CollisionShape2D = crop.get_node("CollisionShape2D")
+				var local_pos: Vector2 = tilemap.to_local(shape.global_position)
+				var tile_coords: Vector2i = tilemap.local_to_map(local_pos)
+
+				plant_places[plant.name][crop.name] = {
+					"planted": false,
+					"coords": tile_coords,
+					"stage": 0,
+					"timer": 0.0
+				}
+
+				crop.body_entered.connect(_on_crop_body_entered.bind(crop))
+				crop.body_exited.connect(_on_crop_body_exited.bind(crop))
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("interact"):
+		if in_goto:
+			get_tree().change_scene_to_file("res://scenes/ocean.tscn")
+		elif current_crop != null and Global.data.crops != 0:
+			var plant_id: StringName = current_crop.get_parent().name
+			var crop_id: StringName = current_crop.name
+			var crop_data = plant_places[plant_id][crop_id]
+			
+			if not crop_data["planted"]:
+				tilemap2.set_cell(crop_data["coords"], 0, START_CROP)
+				crop_data["planted"] = true
+				Global.data.crops -= 1
+	for crops in plant_places.values():
+		for crop in crops.values():
+			if crop["planted"]:
+				if crop["stage"] != 5:
+					crop["timer"] += delta
+					if crop["timer"] >= 20.0:
+						crop["stage"] += 1
+						tilemap2.set_cell(crop["coords"], 0, STAGES[crop["stage"]])
+						crop["timer"] = 0.0
+				
+			
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	in_goto = true
+	label.show()
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	in_goto = false
+	label.hide()
+
+func _on_crop_body_entered(body: Node2D, crop: Area2D) -> void:
+	if body.name == "Player":
+		current_crop = crop
+
+func _on_crop_body_exited(body: Node2D, crop: Area2D) -> void:
+	if body.name == "Player" and current_crop == crop:
+		current_crop = null
+		

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bgsdxw8cjq8jw"]
+
+[ext_resource type="Script" uid="uid://cqerbw5ew8rb3" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://ctbdgsuv86b1x" path="res://assets/menn.png" id="1_yqeox"]
+
+[node name="Menu" type="Node2D" unique_id=376896452]
+script = ExtResource("1_vjb58")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=677983508]
+offset_right = 1165.0
+offset_bottom = 644.0
+texture = ExtResource("1_yqeox")
+
+[node name="Button2" type="Button" parent="TextureRect" unique_id=2119226568]
+layout_mode = 0
+offset_left = 842.0
+offset_top = 537.0
+offset_right = 1156.0
+offset_bottom = 720.0
+theme_override_font_sizes/font_size = 128
+text = "Exit"
+
+[node name="Button" type="Button" parent="TextureRect" unique_id=1194698370]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 330.0
+offset_right = 1152.0
+offset_bottom = 513.0
+theme_override_font_sizes/font_size = 128
+text = "Start"
+
+[connection signal="pressed" from="TextureRect/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="TextureRect/Button" to="." method="_on_button_pressed"]
