@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cjngp0go057ko" path="res://scripts/player.gd" id="1_dqkch"]
 [ext_resource type="Texture2D" uid="uid://c4fsnxn73pm65" path="res://assets/PNG/player/player-rush.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://dwgtp4tttxl2o" path="res://assets/PNG/player/player-swiming.png" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://dwai7bix7ytcu" path="res://scenes/hud.tscn" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -164,35 +165,39 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(53, 20)
+size = Vector2(10, 5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
-radius = 14.0
-height = 58.0
+radius = 3.0
+height = 10.0
 
 [node name="Player" type="CharacterBody2D" unique_id=651992797]
 script = ExtResource("1_dqkch")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1006641567]
-position = Vector2(-15, 29)
+position = Vector2(-3.9999998, 4.9999995)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_k6hos")
-animation = &"idle"
-frame_progress = 0.42690054
+animation = &"swimming"
 offset = Vector2(15, -29)
 
 [node name="SwimShape" type="CollisionShape2D" parent="." unique_id=1236546085]
-visible = false
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="RunShape" type="CollisionShape2D" parent="." unique_id=1728151493]
 visible = false
-position = Vector2(4, 0)
+position = Vector2(-1, -1.5)
 shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="IdleShape" type="CollisionShape2D" parent="." unique_id=1368541141]
-position = Vector2(4, 0)
+visible = false
+position = Vector2(0, -1)
 shape = SubResource("CapsuleShape2D_qhqgy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1709558631]
-zoom = Vector2(3, 3)
+zoom = Vector2(5, 5)
+
+[node name="Hud" parent="." unique_id=1372853806 instance=ExtResource("5_qlg0r")]
+scale = Vector2(0.1, 0.1)
+transform = Transform2D(0.1, 0, 0, 0.1, 0, 0)

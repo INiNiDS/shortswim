@@ -2,15 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://cgfg6a7k4yrw5" path="res://assets/PNG/environment/background.png" id="1_7i2eo"]
 [ext_resource type="PackedScene" uid="uid://byndh86kfu80t" path="res://scenes/player.tscn" id="1_mn261"]
-[ext_resource type="PackedScene" uid="uid://dwai7bix7ytcu" path="res://scenes/hud.tscn" id="3_a1ohp"]
 
 [node name="Ocean" type="Node2D" unique_id=1324447967]
 
 [node name="Player" parent="." unique_id=651992797 instance=ExtResource("1_mn261")]
 position = Vector2(320, 181)
-
-[node name="Hud" parent="Player" unique_id=567858682 instance=ExtResource("3_a1ohp")]
-position = Vector2(-320, -181)
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=853963954]
 layer = -1

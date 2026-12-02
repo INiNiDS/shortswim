@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 			if crop["planted"]:
 				if crop["stage"] != 5:
 					crop["timer"] += delta
-					if crop["timer"] >= 20.0:
+					if crop["timer"] >= 2.0:
 						crop["stage"] += 1
 						tilemap2.set_cell(crop["coords"], 0, STAGES[crop["stage"]])
 						crop["timer"] = 0.0
