@@ -16,10 +16,10 @@ script = ExtResource("1_oo0fn")
 
 [node name="Panel" type="Panel" parent="." unique_id=553458443]
 anchors_preset = -1
-offset_left = -1913.0
-offset_top = -1077.0
-offset_right = -1629.0
-offset_bottom = -1001.0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 290.0
+offset_bottom = 83.0
 
 [node name="Label" type="Label" parent="Panel" unique_id=19835508]
 layout_mode = 0

@@ -76,12 +76,14 @@ func _process(delta: float) -> void:
 				
 			
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	in_goto = true
-	label.show()
+	if body.name == "Player":
+		in_goto = true
+		label.show()
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	in_goto = false
-	label.hide()
+	if body.name == "Player":
+		in_goto = false
+		label.hide()
 
 func _on_crop_body_entered(body: Node2D, crop: Area2D) -> void:
 	if body.name == "Player":

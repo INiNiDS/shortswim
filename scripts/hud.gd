@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-@onready var label: Label = $Label
-@onready var label2: Label = $Label3
+@onready var label: Label = $Panel/Label
+@onready var label2: Label = $Panel/Label3
 
 func _ready() -> void:
 	pass

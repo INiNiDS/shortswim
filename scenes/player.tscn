@@ -199,5 +199,3 @@ shape = SubResource("CapsuleShape2D_qhqgy")
 zoom = Vector2(5, 5)
 
 [node name="Hud" parent="." unique_id=1372853806 instance=ExtResource("5_qlg0r")]
-scale = Vector2(0.1, 0.1)
-transform = Transform2D(0.1, 0, 0, 0.1, 0, 0)
