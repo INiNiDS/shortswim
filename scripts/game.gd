@@ -22,25 +22,35 @@ const STAGES: Array = [
 
 var current_crop: Area2D = null
 var in_goto: bool = false
-var plant_places: Dictionary
 
 func _ready() -> void:
+	Global.crop_grew.connect(_on_crop_grew)
+	if Global.data.plant_places.is_empty():
+		for plant in $Crops.get_children():
+			Global.data.plant_places[plant.name] = {}
+	
+			for crop in plant.get_children():
+				if crop is Area2D and not Global.data.plant_places[plant.name].has(crop.name):
+					var shape: CollisionShape2D = crop.get_node("CollisionShape2D")
+					var local_pos: Vector2 = tilemap.to_local(shape.global_position)
+					var tile_coords: Vector2i = tilemap.local_to_map(local_pos)
+	
+					Global.data.plant_places[plant.name][crop.name] = {
+						"planted": false,
+						"coords": tile_coords,
+						"stage": 0,
+						"timer": 0.0
+					}
+	
+					
+	for crops in Global.data.plant_places.values():
+		for crop in crops.values():
+			if crop["planted"]:
+				tilemap2.set_cell(crop["coords"], 0, STAGES[crop["stage"]])
+				
 	for plant in $Crops.get_children():
-		plant_places[plant.name] = {}
-
 		for crop in plant.get_children():
 			if crop is Area2D:
-				var shape: CollisionShape2D = crop.get_node("CollisionShape2D")
-				var local_pos: Vector2 = tilemap.to_local(shape.global_position)
-				var tile_coords: Vector2i = tilemap.local_to_map(local_pos)
-
-				plant_places[plant.name][crop.name] = {
-					"planted": false,
-					"coords": tile_coords,
-					"stage": 0,
-					"timer": 0.0
-				}
-
 				crop.body_entered.connect(_on_crop_body_entered.bind(crop))
 				crop.body_exited.connect(_on_crop_body_exited.bind(crop))
 
@@ -52,7 +62,7 @@ func _process(delta: float) -> void:
 		elif current_crop != null:
 			var plant_id: StringName = current_crop.get_parent().name
 			var crop_id: StringName = current_crop.name
-			var crop_data = plant_places[plant_id][crop_id]
+			var crop_data = Global.data.plant_places[plant_id][crop_id]
 			
 			if not crop_data["planted"] and Global.data.crops > 0:
 				tilemap2.set_cell(crop_data["coords"], 0, START_CROP)
@@ -64,15 +74,6 @@ func _process(delta: float) -> void:
 				crop_data["stage"] = 0
 				crop_data["timer"] = 0.0
 				Global.data.carrot += 1
-	for crops in plant_places.values():
-		for crop in crops.values():
-			if crop["planted"]:
-				if crop["stage"] != 5:
-					crop["timer"] += delta
-					if crop["timer"] >= 2.0:
-						crop["stage"] += 1
-						tilemap2.set_cell(crop["coords"], 0, STAGES[crop["stage"]])
-						crop["timer"] = 0.0
 				
 			
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -93,3 +94,5 @@ func _on_crop_body_exited(body: Node2D, crop: Area2D) -> void:
 	if body.name == "Player" and current_crop == crop:
 		current_crop = null
 		
+func _on_crop_grew(coords: Vector2i, stage: int) -> void:
+	tilemap2.set_cell(coords, 0, STAGES[stage])
