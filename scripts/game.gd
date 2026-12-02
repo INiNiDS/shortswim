@@ -58,6 +58,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if in_goto:
+			Global.save_data()
 			get_tree().change_scene_to_file("res://scenes/ocean.tscn")
 		elif current_crop != null:
 			var plant_id: StringName = current_crop.get_parent().name
@@ -68,12 +69,14 @@ func _process(delta: float) -> void:
 				tilemap2.set_cell(crop_data["coords"], 0, START_CROP)
 				crop_data["planted"] = true
 				Global.data.crops -= 1
+				Global.save_data()
 			elif crop_data["planted"] and crop_data["stage"] == 5:
 				crop_data["planted"] = false
 				tilemap2.erase_cell(crop_data["coords"])
 				crop_data["stage"] = 0
 				crop_data["timer"] = 0.0
 				Global.data.carrot += 1
+				Global.save_data()
 				
 			
 func _on_area_2d_body_entered(body: Node2D) -> void:

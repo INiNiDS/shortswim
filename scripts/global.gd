@@ -37,3 +37,7 @@ func reset() -> void:
 	get_tree().reload_current_scene()
 
 signal crop_grew(coords: Vector2i, stage: int)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_data()
