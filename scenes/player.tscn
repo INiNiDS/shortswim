@@ -196,6 +196,6 @@ position = Vector2(0, -1)
 shape = SubResource("CapsuleShape2D_qhqgy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1709558631]
-zoom = Vector2(5, 5)
+zoom = Vector2(10, 10)
 
 [node name="Hud" parent="." unique_id=1372853806 instance=ExtResource("5_qlg0r")]
