@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var tilemap: TileMapLayer = $TileMapLayer
+@onready var label: Label = $Label
+
 const INNER_LEFT_TOP: Vector2i = Vector2i(3, 3)
 const INNER_LEFT_BOTTOM: Vector2i = Vector2i(3, 63)
 const INNER_RIGHT_BOTTOM: Vector2i = Vector2i(460,  63)
@@ -9,6 +11,8 @@ const MIN_W: int = 13
 const MAX_W: int = 30
 const MIN_H: int = 14
 const MAX_H: int = 35
+
+var in_goto: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,7 +54,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if in_goto and Input.is_action_just_pressed("interact"):
+		get_tree().change_scene_to_file("res://scenes/game.tscn")
+		Global.save_data()
 
 func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool:
 	for cell in pat.get_used_cells():
@@ -66,3 +72,15 @@ func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool
 				
 	return true	
 		
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.name == "Player":
+		in_goto = false
+		label.hide()
+		
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		in_goto = true
+		label.show()
