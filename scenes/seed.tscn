@@ -18,6 +18,7 @@ position = Vector2(17, 9)
 shape = SubResource("RectangleShape2D_6mtvd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1420788330]
+texture_filter = 1
 position = Vector2(17, 9)
 texture = SubResource("AtlasTexture_k6hos")
 
