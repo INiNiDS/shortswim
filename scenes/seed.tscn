@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bv13omysl5c51"]
+
+[ext_resource type="Script" uid="uid://csrl1ftooveo0" path="res://scripts/seed.gd" id="1_6mtvd"]
+[ext_resource type="Texture2D" uid="uid://dg00b21lluw87" path="res://assets/FreeTileSet.png" id="1_m0bgt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6mtvd"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6hos"]
+atlas = ExtResource("1_m0bgt")
+region = Rect2(0, 96.505615, 16.672173, 15.494385)
+
+[node name="Seed" type="Area2D" unique_id=239523101]
+script = ExtResource("1_6mtvd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=747659650]
+position = Vector2(17, 9)
+shape = SubResource("RectangleShape2D_6mtvd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1420788330]
+position = Vector2(17, 9)
+texture = SubResource("AtlasTexture_k6hos")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
