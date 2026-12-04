@@ -34,7 +34,6 @@ func load_data() -> void:
 func reset() -> void:
 	data = SuperSaver.new()
 	save_data()
-	get_tree().reload_current_scene()
 
 signal crop_grew(coords: Vector2i, stage: int)
 

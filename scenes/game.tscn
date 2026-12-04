@@ -97,6 +97,7 @@ shape = SubResource("RectangleShape2D_k6hos")
 [node name="Label" type="Label" parent="." unique_id=959877070]
 visible = false
 z_index = 2
+texture_filter = 1
 offset_left = 875.0
 offset_top = -296.0
 offset_right = 1044.0
@@ -113,6 +114,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_k6hos")
 
 [node name="Label2" type="Label" parent="." unique_id=133328260]
 z_index = 2
+texture_filter = 2
 offset_left = 65.0
 offset_top = -310.0
 offset_right = 530.0

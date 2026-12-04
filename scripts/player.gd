@@ -19,8 +19,12 @@ func _physics_process(delta: float) -> void:
 	if direction == Vector2.ZERO:
 		set_idle()
 	else: 
-		if anim.animation != "run":
-			set_run()
+		if get_tree().current_scene.name == "Ocean":
+			if anim.animation != "swim":
+				set_swim()
+		else:
+			if anim.animation != "run":
+				set_run()
 	
 	move_and_slide()
 
