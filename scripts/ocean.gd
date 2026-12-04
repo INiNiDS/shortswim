@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var tilemap: TileMapLayer = $TileMapLayer
 @onready var label: Label = $Label
+@onready var hud: CanvasLayer = $Player/Hud
 
 const SEED_SCENE: PackedScene = preload("res://scenes/seed.tscn")
 const INNER_LEFT_TOP: Vector2i = Vector2i(3, 3)
@@ -13,6 +14,7 @@ const MAX_W: int = 30
 const MIN_H: int = 14
 const MAX_H: int = 35
 
+var oxygen: float = Global.data.max_oxygen
 var in_goto: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -66,12 +68,18 @@ func _ready() -> void:
 				used_cells.append(cell)
 				break
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	oxygen -= delta
 	if in_goto and Input.is_action_just_pressed("interact"):
 		Global.save_data()
 		get_tree().change_scene_to_file("res://scenes/game.tscn")
+		return 
+	hud.show_oxygen()
+	hud.set_vl(oxygen)
+	if oxygen <= 0.0:
+		Global.reset()
+		get_tree().change_scene_to_file("res://scenes/death.tscn") # You think i want to spare??
 
 func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool:
 	for cell in pat.get_used_cells():
