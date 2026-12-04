@@ -1,3 +1,52 @@
 [gd_scene format=3 uid="uid://ejobxelwdhbm"]
 
+[ext_resource type="Texture2D" uid="uid://ctbdgsuv86b1x" path="res://assets/menn.png" id="1_0hhgj"]
+[ext_resource type="Script" uid="uid://c1cubsma56yk5" path="res://scripts/death.gd" id="1_w8wr1"]
+
 [node name="Death" type="Node2D" unique_id=1372500595]
+script = ExtResource("1_w8wr1")
+
+[node name="Panel" type="Panel" parent="." unique_id=471025995]
+z_index = 1
+offset_left = 232.0
+offset_top = 85.0
+offset_right = 1626.0
+offset_bottom = 935.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=127804827]
+offset_right = 1920.0
+offset_bottom = 1086.0
+texture = ExtResource("1_0hhgj")
+
+[node name="Label" type="Label" parent="." unique_id=1114957512]
+z_index = 2
+offset_left = 579.0
+offset_top = 135.0
+offset_right = 1300.0
+offset_bottom = 424.0
+theme_override_font_sizes/font_size = 128
+text = "You died :("
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="." unique_id=1032796525]
+z_index = 2
+offset_left = 782.0
+offset_top = 666.0
+offset_right = 1180.0
+offset_bottom = 829.0
+theme_override_font_sizes/font_size = 32
+text = "Go Crazy
+"
+
+[node name="TA" type="Button" parent="." unique_id=36454187]
+z_index = 2
+offset_left = 779.0
+offset_top = 452.0
+offset_right = 1177.0
+offset_bottom = 615.0
+theme_override_font_sizes/font_size = 32
+text = "Try again"
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="TA" to="." method="_on_ta_pressed"]
