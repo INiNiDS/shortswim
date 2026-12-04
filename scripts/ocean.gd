@@ -3,6 +3,7 @@ extends Node2D
 @onready var tilemap: TileMapLayer = $TileMapLayer
 @onready var label: Label = $Label
 
+const SEED_SCENE: PackedScene = preload("res://scenes/seed.tscn")
 const INNER_LEFT_TOP: Vector2i = Vector2i(3, 3)
 const INNER_LEFT_BOTTOM: Vector2i = Vector2i(3, 63)
 const INNER_RIGHT_BOTTOM: Vector2i = Vector2i(460,  63)
@@ -50,13 +51,27 @@ func _ready() -> void:
 
 			y += h
 		x += w
+	
+	var used_cells: Array[Vector2i] = []
+	
+	for i in range(randi_range(40, 50)):
+		for attempt in range(50):
+			var sx: int = randi_range(INNER_LEFT_TOP.x + 15, INNER_RIGHT_BOTTOM.x - 2)
+			var sy: int = randi_range(INNER_LEFT_TOP.y + 2, INNER_RIGHT_BOTTOM.y - 2)
+			var cell: Vector2i = Vector2i(sx, sy)
+			if is_seed_spot_free(cell, used_cells):
+				var seed_node: Area2D = SEED_SCENE.instantiate()
+				seed_node.global_position = tilemap.to_global(tilemap.map_to_local(cell))
+				add_child(seed_node)
+				used_cells.append(cell)
+				break
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if in_goto and Input.is_action_just_pressed("interact"):
-		get_tree().change_scene_to_file("res://scenes/game.tscn")
 		Global.save_data()
+		get_tree().change_scene_to_file("res://scenes/game.tscn")
 
 func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool:
 	for cell in pat.get_used_cells():
@@ -72,6 +87,15 @@ func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool
 				
 	return true	
 		
+func is_seed_spot_free(cell: Vector2i, used_cell: Array[Vector2i]) -> bool:
+	for other in used_cell:
+		if Vector2(cell).distance_squared_to(Vector2(other)) <= 100.0:
+			return false
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			if tilemap.get_cell_source_id(cell + Vector2i(dx, dy)) != -1:
+				return false
+	return true
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
