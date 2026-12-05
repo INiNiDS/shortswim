@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var swim_shape: CollisionShape2D = $SwimShape
 @onready var run_shape: CollisionShape2D = $RunShape
 @onready var idle_shape: CollisionShape2D = $IdleShape
+const BASIC_SPEED: float = 120.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
@@ -12,7 +13,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction * Global.data.speed
+	if Input.is_key_pressed(KEY_SHIFT):
+		velocity = direction * Global.data.speed
+	else:
+		velocity = direction * BASIC_SPEED
 	if direction.x != 0.0:
 		anim.flip_h = direction.x < 0.0
 	if direction == Vector2.ZERO:

@@ -235,6 +235,15 @@ offset_bottom = 141.0
 theme_override_font_sizes/font_size = 32
 text = "MAX"
 
+[node name="Label4" type="Label" parent="Panel" unique_id=2016818077]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 158.0
+offset_right = 118.0
+offset_bottom = 203.0
+theme_override_font_sizes/font_size = 8
+text = "To use new speed hold Shift"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676540800]
 position = Vector2(166.5, 90.5)
 shape = SubResource("RectangleShape2D_032fp")
