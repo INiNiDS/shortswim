@@ -29,13 +29,15 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _on_oxygen_pressed() -> void:
-	Global.data.carrot -= Global.data.oxygen_cost
-	Global.data.max_oxygen *= 1.2
-	Global.data.oxygen_level += 1
-	Global.data.oxygen_cost = roundi(Global.data.oxygen_cost * 1.5)
+	if Global.data.carrot >= Global.data.oxygen_cost:
+		Global.data.carrot -= Global.data.oxygen_cost
+		Global.data.max_oxygen *= 1.2
+		Global.data.oxygen_level += 1
+		Global.data.oxygen_cost = roundi(Global.data.oxygen_cost * 1.5)
 
 func _on_speed_pressed() -> void:
-	Global.data.carrot -= Global.data.speed_cost
-	Global.data.speed *= 1.2
-	Global.data.speed_level += 1
-	Global.data.speed_cost = roundi(Global.data.speed_cost * 1.5)
+	if Global.data.carrot >= Global.data.speed_cost:
+		Global.data.carrot -= Global.data.speed_cost
+		Global.data.speed *= 1.2
+		Global.data.speed_level += 1
+		Global.data.speed_cost = roundi(Global.data.speed_cost * 1.5)
