@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwltfa54wv8fa" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://dg00b21lluw87" path="res://assets/FreeTileSet.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://byndh86kfu80t" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cjhm7hnhv8uq2" path="res://scenes/shop.tscn" id="4_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uwrxv"]
 texture = ExtResource("1_uwrxv")
@@ -469,6 +470,11 @@ shape = SubResource("RectangleShape2D_lhe6d")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crops/CropPlant6/Crop2" unique_id=462971780]
 position = Vector2(680, -280)
 shape = SubResource("RectangleShape2D_lhe6d")
+
+[node name="Shop" parent="." unique_id=1781987965 instance=ExtResource("4_lbhrr")]
+z_index = 3
+position = Vector2(321, -334)
+scale = Vector2(0.6, 0.6)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

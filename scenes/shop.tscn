@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://cjhm7hnhv8uq2"]
 
+[ext_resource type="Script" uid="uid://br4w5yqrmsqms" path="res://scripts/shop.gd" id="1_2fc2m"]
 [ext_resource type="Texture2D" uid="uid://dydq1hyb18c54" path="res://assets/Mask Dude/Idle (32x32).png" id="1_lx5au"]
+[ext_resource type="Texture2D" uid="uid://cyr7pl34qtxe8" path="res://assets/speed.png" id="2_1l46r"]
+[ext_resource type="Texture2D" uid="uid://dg00b21lluw87" path="res://assets/FreeTileSet.png" id="3_2fc2m"]
+[ext_resource type="Texture2D" uid="uid://do5ico4dwgx2a" path="res://assets/oxygen.png" id="3_032fp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6hos"]
+atlas = ExtResource("3_2fc2m")
+region = Rect2(113.40493, 97.08891, 15.536537, 14.911087)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_032fp"]
+size = Vector2(333, 183)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xfvoa"]
 atlas = ExtResource("1_lx5au")
@@ -88,11 +99,7 @@ animations = [{
 }]
 
 [node name="Shop" type="Area2D" unique_id=1781987965]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1988325074]
-position = Vector2(25, 23)
-sprite_frames = SubResource("SpriteFrames_k6hos")
-frame_progress = 0.63388604
+script = ExtResource("1_2fc2m")
 
 [node name="Panel" type="Panel" parent="." unique_id=1671822580]
 offset_left = 54.0
@@ -100,18 +107,126 @@ offset_top = 4.0
 offset_right = 331.0
 offset_bottom = 178.0
 
-[node name="Panel" type="Panel" parent="Panel" unique_id=137678052]
+[node name="Speed" type="Button" parent="Panel" unique_id=1553889335]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 19.0
 offset_right = 132.0
 offset_bottom = 158.0
 
-[node name="Panel2" type="Panel" parent="Panel" unique_id=749694896]
+[node name="TextureRect" type="TextureRect" parent="Panel/Speed" unique_id=503038303]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 6.0
+offset_right = 95.0
+offset_bottom = 70.0
+texture = ExtResource("2_1l46r")
+
+[node name="Label" type="Label" parent="Panel/Speed" unique_id=322989560]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 67.0
+offset_right = 111.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 32
+text = "Speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/Speed" unique_id=82195714]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 113.0
+offset_right = 110.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Label3" type="Label" parent="Panel/Speed" unique_id=73098407]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 125.0
+offset_right = 51.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 8
+text = "Level 1"
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/Speed" unique_id=1426706479]
+texture_filter = 1
+layout_mode = 0
+offset_left = 110.0
+offset_top = 124.0
+offset_right = 123.0
+offset_bottom = 138.0
+texture = SubResource("AtlasTexture_k6hos")
+
+[node name="Oxygen" type="Button" parent="Panel" unique_id=1744721361]
 layout_mode = 0
 offset_left = 141.0
 offset_top = 17.0
 offset_right = 266.0
 offset_bottom = 156.0
 
+[node name="TextureRect" type="TextureRect" parent="Panel/Oxygen" unique_id=62297394]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 70.0
+texture = ExtResource("3_032fp")
+
+[node name="Label4" type="Label" parent="Panel/Oxygen" unique_id=1740818588]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 60.0
+offset_right = 120.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 32
+text = "Oxygen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Panel/Oxygen" unique_id=1559748782]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 125.0
+offset_right = 51.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 8
+text = "Level 1"
+
+[node name="TextureRect3" type="TextureRect" parent="Panel/Oxygen" unique_id=1420155212]
+texture_filter = 1
+layout_mode = 0
+offset_left = 109.0
+offset_top = 124.0
+offset_right = 124.0
+offset_bottom = 138.0
+texture = SubResource("AtlasTexture_k6hos")
+
+[node name="Label6" type="Label" parent="Panel/Oxygen" unique_id=481575999]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 116.0
+offset_right = 107.0
+offset_bottom = 139.0
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676540800]
+position = Vector2(166.5, 90.5)
+shape = SubResource("RectangleShape2D_032fp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1988325074]
+position = Vector2(25, 23)
+sprite_frames = SubResource("SpriteFrames_k6hos")
+frame_progress = 0.63388604
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="pressed" from="Panel/Speed" to="." method="_on_speed_pressed"]
+[connection signal="pressed" from="Panel/Oxygen" to="." method="_on_oxygen_pressed"]
