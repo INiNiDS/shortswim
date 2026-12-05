@@ -5,10 +5,19 @@ extends Area2D
 @onready var cost_label_speed: Label = $Panel/Speed/Label2
 @onready var level_label_oxygen: Label = $Panel/Oxygen/Label5
 @onready var cost_label_oxygen: Label = $Panel/Oxygen/Label6
+@onready var max_label_speed: Label = $Panel/Speed/Label4
+@onready var max_label_oxygen: Label = $Panel/Oxygen/Label7
+@onready var speed_button: Button = $Panel/Speed
+@onready var oxygen_button: Button = $Panel/Oxygen
+
+var is_speed_max: bool = false
+var is_oxygen_max: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	panel.hide()
+	max_label_speed.hide()
+	max_label_oxygen.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -16,6 +25,18 @@ func _process(delta: float) -> void:
 	cost_label_speed.set_text(str(Global.data.speed_cost))
 	level_label_oxygen.set_text("Level " + str(Global.data.oxygen_level))
 	cost_label_oxygen.set_text(str(Global.data.oxygen_cost))
+	if is_speed_max:
+		speed_button.disabled = true
+		level_label_speed.hide()
+		cost_label_speed.hide()
+		max_label_speed.show()
+		is_speed_max = true
+	elif is_oxygen_max:
+		oxygen_button.disabled = true
+		level_label_oxygen.hide()
+		cost_label_oxygen.hide()
+		max_label_oxygen.show()
+		is_oxygen_max = true
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
@@ -34,6 +55,12 @@ func _on_oxygen_pressed() -> void:
 		Global.data.max_oxygen *= 1.2
 		Global.data.oxygen_level += 1
 		Global.data.oxygen_cost = roundi(Global.data.oxygen_cost * 1.5)
+		if Global.data.oxygen_level >= 10:
+			oxygen_button.disabled = true
+			level_label_oxygen.hide()
+			cost_label_oxygen.hide()
+			max_label_oxygen.show()
+			is_oxygen_max = true
 
 func _on_speed_pressed() -> void:
 	if Global.data.carrot >= Global.data.speed_cost:
@@ -41,3 +68,9 @@ func _on_speed_pressed() -> void:
 		Global.data.speed *= 1.2
 		Global.data.speed_level += 1
 		Global.data.speed_cost = roundi(Global.data.speed_cost * 1.5)
+		if Global.data.speed_level >= 10:
+			speed_button.disabled = true
+			level_label_speed.hide()
+			cost_label_speed.hide()
+			max_label_speed.show()
+			is_speed_max = true
