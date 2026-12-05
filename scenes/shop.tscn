@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cjhm7hnhv8uq2"]
+
+[ext_resource type="Texture2D" uid="uid://dydq1hyb18c54" path="res://assets/Mask Dude/Idle (32x32).png" id="1_lx5au"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfvoa"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l46r"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_032fp"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fc2m"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r1wq"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajxib"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6sft"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4ofw"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heatd"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v8qu"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44xle"]
+atlas = ExtResource("1_lx5au")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k6hos"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfvoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l46r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_032fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fc2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r1wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajxib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6sft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4ofw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_heatd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v8qu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44xle")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Shop" type="Area2D" unique_id=1781987965]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1988325074]
+position = Vector2(25, 23)
+sprite_frames = SubResource("SpriteFrames_k6hos")
+frame_progress = 0.63388604
+
+[node name="Panel" type="Panel" parent="." unique_id=1671822580]
+offset_left = 54.0
+offset_top = 4.0
+offset_right = 331.0
+offset_bottom = 178.0
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=137678052]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 19.0
+offset_right = 132.0
+offset_bottom = 158.0
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=749694896]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 17.0
+offset_right = 266.0
+offset_bottom = 156.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676540800]
