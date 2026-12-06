@@ -1,5 +1,6 @@
 extends Node
 
+var is_map_open: bool = false # Don't need to be saved in super_save.gd
 const SAVE_PATH: String = "user://save_game.tres"
 var data: SuperSaver # YA BOY
 

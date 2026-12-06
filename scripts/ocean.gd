@@ -70,16 +70,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	oxygen -= delta
-	if in_goto and Input.is_action_just_pressed("interact"):
-		Global.save_data()
-		get_tree().change_scene_to_file("res://scenes/game.tscn")
-		return 
-	hud.show_oxygen()
-	hud.set_vl(oxygen)
-	if oxygen <= 0.0:
-		Global.reset()
-		get_tree().change_scene_to_file("res://scenes/death.tscn") # You think i want to spare??
+	if !Global.is_map_open:
+		oxygen -= delta
+		if in_goto and Input.is_action_just_pressed("interact"):
+			Global.save_data()
+			get_tree().change_scene_to_file("res://scenes/game.tscn")
+			return 
+		hud.show_oxygen()
+		hud.set_vl(oxygen)
+		if oxygen <= 0.0:
+			Global.reset()
+			get_tree().change_scene_to_file("res://scenes/death.tscn") # You think i want to spare??
 
 func can_place(pos: Vector2i, pat: TileMapPattern, spawn_cell: Vector2i) -> bool:
 	for cell in pat.get_used_cells():
