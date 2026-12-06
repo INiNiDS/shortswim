@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 			if crop["planted"]:
 				if crop["stage"] != 5:
 					crop["timer"] += delta
-					if crop["timer"] >= 20.0:
+					if crop["timer"] >= data.seed_one_stage_time:
 						crop["stage"] += 1
 						crop_grew.emit(crop["coords"], crop["stage"])
 						crop["timer"] = 0.0

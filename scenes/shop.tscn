@@ -10,8 +10,12 @@
 atlas = ExtResource("3_2fc2m")
 region = Rect2(113.40493, 97.08891, 15.536537, 14.911087)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_24it5"]
+atlas = ExtResource("3_2fc2m")
+region = Rect2(94.519066, 94.51424, 16.757431, 16.179993)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_032fp"]
-size = Vector2(333, 183)
+size = Vector2(465, 183)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xfvoa"]
 atlas = ExtResource("1_lx5au")
@@ -104,7 +108,7 @@ script = ExtResource("1_2fc2m")
 [node name="Panel" type="Panel" parent="." unique_id=1671822580]
 offset_left = 54.0
 offset_top = 4.0
-offset_right = 331.0
+offset_right = 459.0
 offset_bottom = 178.0
 
 [node name="Speed" type="Button" parent="Panel" unique_id=1553889335]
@@ -173,10 +177,10 @@ text = "MAX"
 
 [node name="Oxygen" type="Button" parent="Panel" unique_id=1744721361]
 layout_mode = 0
-offset_left = 141.0
-offset_top = 17.0
-offset_right = 266.0
-offset_bottom = 156.0
+offset_left = 140.0
+offset_top = 19.0
+offset_right = 265.0
+offset_bottom = 158.0
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Oxygen" unique_id=62297394]
 layout_mode = 0
@@ -235,6 +239,71 @@ offset_bottom = 141.0
 theme_override_font_sizes/font_size = 32
 text = "MAX"
 
+[node name="Seed" type="Button" parent="Panel" unique_id=433473365]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 19.0
+offset_right = 397.0
+offset_bottom = 158.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Seed" unique_id=1626635438]
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 70.0
+texture = SubResource("AtlasTexture_24it5")
+
+[node name="Label4" type="Label" parent="Panel/Seed" unique_id=1181852662]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 60.0
+offset_right = 120.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 16
+text = "Seed Speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Panel/Seed" unique_id=1070063364]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 125.0
+offset_right = 51.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 8
+text = "Level 1"
+
+[node name="TextureRect3" type="TextureRect" parent="Panel/Seed" unique_id=324277605]
+texture_filter = 1
+layout_mode = 0
+offset_left = 109.0
+offset_top = 124.0
+offset_right = 124.0
+offset_bottom = 138.0
+texture = SubResource("AtlasTexture_k6hos")
+
+[node name="Label6" type="Label" parent="Panel/Seed" unique_id=873220272]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 116.0
+offset_right = 107.0
+offset_bottom = 139.0
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Label7" type="Label" parent="Panel/Seed" unique_id=2141528632]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 96.0
+offset_right = 100.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 32
+text = "MAX"
+
 [node name="Label4" type="Label" parent="Panel" unique_id=2016818077]
 layout_mode = 0
 offset_left = 10.0
@@ -245,7 +314,7 @@ theme_override_font_sizes/font_size = 8
 text = "To use new speed hold Shift"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676540800]
-position = Vector2(166.5, 90.5)
+position = Vector2(232.5, 90.5)
 shape = SubResource("RectangleShape2D_032fp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1988325074]
@@ -257,3 +326,4 @@ frame_progress = 0.63388604
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
 [connection signal="pressed" from="Panel/Speed" to="." method="_on_speed_pressed"]
 [connection signal="pressed" from="Panel/Oxygen" to="." method="_on_oxygen_pressed"]
+[connection signal="pressed" from="Panel/Seed" to="." method="_on_seed_pressed"]
