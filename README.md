@@ -26,6 +26,10 @@ Easy right?
 
 All started from this week's theme. I looked at "Gather" and... What I can do? No ideas. Creating new project at github and Godot. Name. "I know that must be short game, so how I can name it... Don't know. Let it be Shortswim". Why Swim? Maybe because then I wanted to swim? Don't remember. And for gameplay I know that there must be a place where we can swim, and a place where we can plant. That's how Shortswim was created.
 
+## How to play
+
+Just go to https://ininidsininidsinrs.itch.io/shortswim
+
 ## Credits
 
 Ohh, in this project I used a lot from OGA and itch.io
