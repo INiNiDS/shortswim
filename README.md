@@ -1,5 +1,8 @@
 # The ShortSwim Game
 
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/ce9b3ea1-2c67-4cf8-ab26-16baf2f6cf14" />
+
+
 Basically, that game shows the exact same theme as this week's theme.
 
 ## Gameplay
